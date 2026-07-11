@@ -1,37 +1,43 @@
-from src.edugpt.corpus import (
-    show_books,
-    build_corpus,
-    show_corpus_information
-)
+from src.edugpt.model import EduGPT
 
 
-def show_menu():
+def main():
+
+    model = EduGPT()
 
     while True:
 
-        print("\n==============================")
-        print("         EDU GPT")
-        print("==============================")
-        print("1. Mostrar libros")
-        print("2. Construir corpus")
-        print("3. Salir")
+        option = model.show_menu()
 
-        opcion = input("\nSeleccione una opción: ")
 
-        if opcion == "1":
-            show_books()
+        if option == "1":
 
-        elif opcion == "2":
-            corpus = build_corpus()
-            show_corpus_information(corpus)
+            model.build_corpus()
 
-        elif opcion == "3":
-            print("\nHasta luego.")
+
+        elif option == "2":
+
+            model.train()
+
+
+        elif option == "3":
+
+            model.show_information()
+
+
+        elif option == "0":
+
+            print("Saliendo del programa...")
+
             break
 
+
         else:
-            print("\nOpción no válida.")
+
+            print("Opción no válida. Por favor, seleccione una opción válida.")
+
 
 
 if __name__ == "__main__":
-    show_menu()
+
+    main()
