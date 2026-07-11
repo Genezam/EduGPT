@@ -1,0 +1,5 @@
+El lenguaje Python permite crear aplicaciones, páginas web y modelos de inteligencia artificial.
+
+Las funciones ayudan a reutilizar código.
+
+Las variables almacenan información.

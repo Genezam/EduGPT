@@ -1,0 +1,7 @@
+La inteligencia artificial estudia cómo construir sistemas capaces de aprender.
+
+EduGPT es un modelo educativo desarrollado desde cero.
+
+Python es uno de los lenguajes más utilizados en inteligencia artificial.
+
+Las redes neuronales aprenden mediante ejemplos.
