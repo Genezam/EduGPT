@@ -4,44 +4,19 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
-class EduGPT:
+class CorpusBuilder:
 
     def __init__(self):
 
-        self.name = "EduGPT"
-        self.version = "0.0.2"
-
-        self.corpus = ""
-        self.vocabulary = set()
-        self.total_words = 0
-
-        # Carpeta donde están los libros
         self.books_path = BASE_DIR / "data" / "books"
 
-        # Carpeta donde se guardará el corpus procesado
         self.processed_path = BASE_DIR / "data" / "processed"
 
-        # Archivo final del corpus
         self.corpus_path = self.processed_path / "corpus.txt"
 
 
-    def show_information(self):
-
-        print()
-        print("=" * 45)
-        print(f"        {self.name} v{self.version}")
-        print("=" * 45)
-        print()
-
-        print(f"Modelo: {self.name}")
-        print("Estado: Activo")
-
-        print(f"Corpus cargado: {self.total_words} palabras")
-        print(f"Vocabulario: {len(self.vocabulary)} palabras")
-        print()
-
-
     def find_books(self):
+
         """
         Busca todos los archivos de texto
         dentro de la carpeta books.
@@ -52,24 +27,8 @@ class EduGPT:
         return books
 
 
-    def show_books(self):
-
-        books = self.find_books()
-
-        print("\n========== LIBROS ENCONTRADOS ==========\n")
-
-        if not books:
-            print("No se encontró ningún libro.")
-            return
-
-        for i, book in enumerate(books, 1):
-
-            print(f"{i}. {book.name}")
-
-        print(f"\nTotal de libros: {len(books)}")
-
-
     def read_books(self, books):
+
         """
         Lee todos los libros encontrados y
         devuelve un único texto.
@@ -92,6 +51,7 @@ class EduGPT:
 
 
     def save_corpus(self, corpus):
+
         """
         Guarda el corpus procesado.
         """
@@ -133,9 +93,7 @@ class EduGPT:
 
         books = self.find_books()
 
-
         print("\n********** CONSTRUCCIÓN DEL CORPUS **********")
-
 
         if not books:
 
@@ -143,53 +101,21 @@ class EduGPT:
 
             return
 
-
         print("\nLibros encontrados:\n")
-
 
         for book in books:
 
             print(f"✓ {book.name}")
 
-
         corpus = self.read_books(books)
 
-
         self.save_corpus(corpus)
-
 
         self.show_corpus_information(books, corpus)
 
 
-    def show_menu(self):
+    def load_corpus(self):
 
-        self.show_information()
+        with open(self.corpus_path, "r", encoding="utf-8") as file:
 
-        print("1. Construir corpus")
-
-        print("2. Entrenar modelo")
-
-        print("3. Información del modelo")
-
-        print("0. Salir")
-
-        print()
-
-
-        return input("Seleccione una opción: ")
-
-
-
-    def train(self):
-
-        print()
-
-        print("=" * 45)
-
-        print("           ENTRENAMIENTO")
-
-        print("=" * 45)
-
-        print()
-
-        print("Esta función estará disponible próximamente")
+            return file.read()
